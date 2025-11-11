@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¡Tú puedes! — Dedicatoria</title>
+  <style>
+    :root{
+      --pink-1: #ffd6e8;
+      --pink-2: #ffb6d5;
+      --card-bg: rgba(255,255,255,0.6);
+      --black: #0b0b0b;
+      --accent: #ff6195;
+      --maxw: 900px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+      color:var(--black);
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--maxw);
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Animación del título */
+    .title{
+      font-size: clamp(22px, 4vw, 36px);
+      margin: 0 0 8px 0;
+      font-weight:700;
+      letter-spacing: -0.02em;
+      animation: floatTitle 3.5s ease-in-out infinite;
+      color:var(--black);
+    }
+    @keyframes floatTitle{
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .subtitle{
+      margin:0 0 18px 0;
+      font-size: clamp(15px, 2.6vw, 18px);
+      opacity:0.95;
+    }
+
+    .heart{
+      display:inline-block;
+      margin-left:8px;
+      font-size:20px;
+      transform-origin:center;
+      animation: beat 1s infinite;
+      color:var(--accent);
+    }
+    @keyframes beat{
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .message{
+      margin: 10px auto 20px auto;
+      max-width:820px;
+      font-size: clamp(16px, 2.2vw, 18px);
+      line-height:1.45;
+      color:var(--black);
+      background: rgba(255,255,255,0.35);
+      padding:14px;
+      border-radius:12px;
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.02);
+      animation: fadeIn 1.2s ease both;
+    }
+    @keyframes fadeIn{
+      from { opacity:0; transform: translateY(8px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* Galería tipo slider */
+    .slider{
+      margin: 18px auto;
+      width:100%;
+      max-width:780px;
+      height:180px;
+      border-radius:12px;
+      overflow:hidden;
+      position:relative;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      background: linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0.15));
+    }
+    .slides{
+      display:flex;
+      width:400%;
+      height:100%;
+      animation: slide 12s linear infinite;
+    }
+    .slides img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      flex:1 0 100%;
+    }
+    @keyframes slide{
+      0%   { transform: translateX(0%); }
+      20%  { transform: translateX(0%); }
+      25%  { transform: translateX(-100%); }
+      45%  { transform: translateX(-100%); }
+      50%  { transform: translateX(-200%); }
+      70%  { transform: translateX(-200%); }
+      75%  { transform: translateX(-300%); }
+      95%  { transform: translateX(-300%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* Controles */
+    .controls{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      align-items:center;
+      margin-top:14px;
+    }
+    .btn{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(255,97,149,0.2);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--black);
+      border:2px solid rgba(0,0,0,0.08);
+      box-shadow:none;
+    }
+
+    /* Pie */
+    .footer{
+      margin-top:18px;
+      font-size:13px;
+      opacity:0.9;
+    }
+
+    /* Responsivo */
+    @media (max-width:520px){
+      .slider{ height:140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Dedicatoria de ánimo">
+    <h1 class="title">¡Tú puedes, mi amor! <span class="heart">❤</span></h1>
+    <p class="subtitle">Confío en ti — entra con la calma y muestra lo mejor que tienes.</p>
+
+    <div class="message" id="message">
+      <p><strong>Mi vida,</strong></p>
+      <p>
+        Hoy es tu día para brillar.
+        respira profundo, sonríe y deja que tu talento hable. Pase lo que pase, estoy
+        orgulloso de ti — porque siempre das lo mejor de ti, a pesar de muchas dificultades sigues 
+        enfrentando a la Vida , Ahora me tienes a mi para apoyarte en todo . somos UNO , un equipo amorcito.
+      .
+      </p>
+ <p><em>— Con todo mi amor para Keissy</em> <span class="heart">❤</span> </p>
+    </div>
+
+    <!-- Slider de imágenes: reemplaza src con tus fotos -->
+  
+        <img src="foto2.jpg" width="200px">
+        <img src="foto1.jpg" width="280px">
+        <img src="foto3.jpg" width="150px">
+        <img src="foto4.jpg" width="400px">
+    
+    <!-- Audio: reemplaza 'musica.mp3' por tu archivo.
+         Nota: muchos navegadores requieren interacción del usuario para reproducir sonido. -->
+    <audio id="bgAudio" src="c:\Users\User\Desktop\Keane - Everybody's Changing (Official Music Video) [RSNmgE6L8AU].mp3" preload="none"></audio>
+
+    <div class="controls">
+      <button class="btn" id="playBtn" aria-pressed="false">▶️ Reproducir música</button>
+      <button class="btn secondary" id="pauseBtn">⏸ Pausar</button>
+      <button class="btn secondary" id="downloadBtn">Descargar dedicatoria</button>
+    </div>
+
+    <div class="footer" aria-hidden="false">
+      RECUERDA: que te amo muchoooote que eres maravillosa, y que estas hermosaaaa 
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    playBtn.addEventListener('click', async () => {
+      try {
+        await audio.play();
+        playBtn.textContent = '▶️ Reproduciendo';
+        playBtn.setAttribute('aria-pressed', 'true');
+      } catch (err) {
+        // Si falla (autoplay bloqueado), mostrar mensaje en consola y cambiar texto
+        console.warn('No se pudo reproducir automáticamente. Interacción requerida.', err);
+        playBtn.textContent = '▶️ Reproducir';
+      }
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      audio.pause();
+      playBtn.textContent = '▶️ Reproducir música';
+      playBtn.setAttribute('aria-pressed', 'false');
+    });
+
+    // Botón simple para descargar la página como HTML (crea un archivo y lo descarga)
+    downloadBtn.addEventListener('click', () => {
+      const html = `<!doctype html>\n` + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dedicatoria_animo.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Mejora de accesibilidad: pausar audio cuando se pierde foco en la pestaña
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) audio.pause();
+    });
+  </script>
+</body>
+</html>
